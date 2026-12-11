@@ -17,6 +17,7 @@
 #
 
 import re
+from functools import lru_cache
 from enum import Enum
 from dataclasses import dataclass
 
@@ -3938,6 +3939,7 @@ def get_tile_types(x,y):
         val.append("RAM_L")
     return val
 
+@lru_cache(maxsize=None)
 def get_tile_type(x,y):
     val = get_tile_types(x,y)
     if not val:
@@ -4033,7 +4035,7 @@ class Die:
                 self.rev_conn[rev_key_val].append(item)
             self.rev_conn[rev_key_val].append(key)
         if self.debug_conn:
-            print(f"({src_x + self.offset_x},{src_y}) {src} => ({dst_x + self.offset_x},{dst_y + self.offset_y}) {dst}")
+            print(f"({src_x + self.offset_x},{src_y + self.offset_y}) {src} => ({dst_x + self.offset_x},{dst_y + self.offset_y}) {dst}")
 
     def get_connections_for(self, src_x,src_y, src):
         key_val = f"{src_x + self.offset_x}/{src_y + self.offset_y}/{src}"
