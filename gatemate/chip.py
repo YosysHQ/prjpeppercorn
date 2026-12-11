@@ -372,48 +372,48 @@ def get_timings(name):
                         cnt_ppy1 = 1
                 val[d.name] = convert_delay(d.val)
 
-    for i1 in range(165):  # [-2..162]
-        for i2 in range(4):  # [1..4]
-            for i3 in range(12):  # [1..12]
-                for i4 in range(5):  # [0..4]
-                    for i5 in range(8):  # [0..7]
-                        d = timing_data.SB_del_rim_arr[i1][i2][i3][i4][i5]
-                        if d.rise.min == 123456: # not connected
-                            continue
-                        name = f"sb_rim_xy{i1-2}_s{i2+1}_p{i3+1}_d{i4}_s{i5}"
-                        val[name] = convert_delay(d)
-
-
-    inputs_all = [ 'CLOCK0','CLOCK1','CLOCK2','CLOCK3',
-               'SB_P1', 'SB_P2', 'SB_P3', 'SB_P4', 'SB_P5', 'SB_P6', 'SB_P7', 'SB_P8']
-    inputs_left_bot = [ 'MDIE_P1', 'MDIE_P2', 'MDIE_P3', 'MDIE_P4', 'MDIE_P5', 'MDIE_P6', 'MDIE_P7', 'MDIE_P8' ]
-    inputs_right_top = [ 'COUTX', 'COUTY1', 'COUTY2', 'POUTX', 'POUTY1', 'POUTY2', 'RAM_O1', 'RAM_O2' ]
-    inputs_bot = [ 'P_CINY1', 'P_CINY2', 'P_PINY1', 'P_PINY2']
-    outputs_right_top = [ 'MDIE_P1', 'MDIE_P2', 'MDIE_P3', 'MDIE_P4', 'MDIE_P5', 'MDIE_P6', 'MDIE_P7', 'MDIE_P8' ]
-    outputs_left_bot = [ 'CINX', 'CINY1', 'CINY2', 'PINX', 'PINY1', 'PINY2', 'DUMMY', 'DUMMY']
-    for i1 in range(165):  # [-2..162]
-        for i2 in range(4):  # [1..4]
-            inputs = inputs_all
-            outputs = []
-            match i2:
-                case 0 | 1 : # right, top
-                    inputs += inputs_right_top
-                    inputs += [ 'DUMMY', 'DUMMY', 'DUMMY' ,'DUMMY']
-                    outputs += outputs_right_top
-                case 2: # left
-                    inputs += inputs_left_bot
-                    inputs += [ 'DUMMY', 'DUMMY', 'DUMMY' ,'DUMMY']
-                    outputs += outputs_left_bot
-                case 3: # bottom
-                    inputs += inputs_left_bot + inputs_bot
-                    outputs += outputs_left_bot
-            for i3 in range(24):  # [1..24]
-                for i4 in range(8):  # [1..8]
-                    d = timing_data.Edge_del_arr[i1][i2][i3][i4]
-                    if d.rise.min == 123456: # not connected
-                        continue
-                    name = f"edge_xy{i1-2}_s{i2+1}_{inputs[i3]}_{outputs[i4]}"
-                    val[name] = convert_delay(d)
+#    for i1 in range(165):  # [-2..162]
+#        for i2 in range(4):  # [1..4]
+#            for i3 in range(12):  # [1..12]
+#                for i4 in range(5):  # [0..4]
+#                    for i5 in range(8):  # [0..7]
+#                        d = timing_data.SB_del_rim_arr[i1][i2][i3][i4][i5]
+#                        if d.rise.min == 123456: # not connected
+#                            continue
+#                        name = f"sb_rim_xy{i1-2}_s{i2+1}_p{i3+1}_d{i4}_s{i5}"
+#                        val[name] = convert_delay(d)
+#
+#
+#    inputs_all = [ 'CLOCK0','CLOCK1','CLOCK2','CLOCK3',
+#               'SB_P1', 'SB_P2', 'SB_P3', 'SB_P4', 'SB_P5', 'SB_P6', 'SB_P7', 'SB_P8']
+#    inputs_left_bot = [ 'MDIE_P1', 'MDIE_P2', 'MDIE_P3', 'MDIE_P4', 'MDIE_P5', 'MDIE_P6', 'MDIE_P7', 'MDIE_P8' ]
+#    inputs_right_top = [ 'COUTX', 'COUTY1', 'COUTY2', 'POUTX', 'POUTY1', 'POUTY2', 'RAM_O1', 'RAM_O2' ]
+#    inputs_bot = [ 'P_CINY1', 'P_CINY2', 'P_PINY1', 'P_PINY2']
+#    outputs_right_top = [ 'MDIE_P1', 'MDIE_P2', 'MDIE_P3', 'MDIE_P4', 'MDIE_P5', 'MDIE_P6', 'MDIE_P7', 'MDIE_P8' ]
+#    outputs_left_bot = [ 'CINX', 'CINY1', 'CINY2', 'PINX', 'PINY1', 'PINY2', 'DUMMY', 'DUMMY']
+#    for i1 in range(165):  # [-2..162]
+#        for i2 in range(4):  # [1..4]
+#            inputs = inputs_all
+#            outputs = []
+#            match i2:
+#                case 0 | 1 : # right, top
+#                    inputs += inputs_right_top
+#                    inputs += [ 'DUMMY', 'DUMMY', 'DUMMY' ,'DUMMY']
+#                    outputs += outputs_right_top
+#                case 2: # left
+#                    inputs += inputs_left_bot
+#                    inputs += [ 'DUMMY', 'DUMMY', 'DUMMY' ,'DUMMY']
+#                    outputs += outputs_left_bot
+#                case 3: # bottom
+#                    inputs += inputs_left_bot + inputs_bot
+#                    outputs += outputs_left_bot
+#            for i3 in range(24):  # [1..24]
+#                for i4 in range(8):  # [1..8]
+#                    d = timing_data.Edge_del_arr[i1][i2][i3][i4]
+#                    if d.rise.min == 123456: # not connected
+#                        continue
+#                    name = f"edge_xy{i1-2}_s{i2+1}_{inputs[i3]}_{outputs[i4]}"
+#                    val[name] = convert_delay(d)
 
     inputs = [ 'CLOCK0','CLOCK1','CLOCK2','CLOCK3','OUT1','OUT2','OUT3','OUT4','GPIO_IN','RESET','DDR']
     outputs = [ 'IN1','IN2','GPIO_OUT','GPIO_EN' ]

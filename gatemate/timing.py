@@ -525,8 +525,12 @@ class Tdel_all_rec:
         im, offset = read_IM_del_tile_arr_from_bytes(data, offset)
         om, offset = read_OM_del_tile_arr_from_bytes(data, offset)
         cpe, offset = read_CPE_del_tile_arr_from_bytes(data, offset)
-        sb_del_rim, offset = read_SB_del_rim_arr_from_bytes(data, offset)
-        edge, offset = read_Edge_del_arr_from_bytes(data, offset)
+        #sb_del_rim, offset = read_SB_del_rim_arr_from_bytes(data, offset)
+        sb_del_rim = None
+        offset += (165 * 4 * 12 * 5 * 8) * (6 * 4)
+        #edge, offset = read_Edge_del_arr_from_bytes(data, offset)
+        edge = None
+        offset += (165 * 4 * 24 * 8) * (6 * 4)
         io_sel, offset = read_IO_SEL_del_arr_from_bytes(data, offset)
         clkin, offset = read_CLKIN_del_arr_from_bytes(data, offset)
         glbout, offset = read_GLBOUT_del_arr_from_bytes(data, offset)
