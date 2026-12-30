@@ -282,8 +282,21 @@ def check_dly_available():
     current_dir = os.path.dirname(os.path.abspath(__file__))
     return os.path.exists(os.path.join(current_dir, "..", "delay", "cc_worst_spd_dly.dly"))
 
+# Delay of one die-to-die connection in ps (not part of the .dly files), including the TES mux.
+# typ: verified on multiple CCGM1A2 at room temperature. best/worst: NOT measured, scaled from simulated corners.
+# NOTE: The D2D connection (n-well + n+ diffusion) gets SLOWER when hot, about +6 % from 25 to 105 C at 1.0V.
+#       The logic gets faster: worst_*.dly is extracted at -40 C, best_*.dly at 125 C. The D2D values are therefore
+#       the opposite corners: worst = 125 C, best = -40 C. A path over the die boundary adds two extremes that never
+#       occur together. Pessimistic for setup and for hold.
+D2D_DELAY = {
+    "best_lpr":  2100, "best_eco":  1800, "best_spd":  1700,
+    "typ_lpr":   4000, "typ_eco":   3400, "typ_spd":   3150,
+    "worst_lpr": 7300, "worst_eco": 6300, "worst_spd": 5800,
+}
+
 def get_timings(name):
     val = dict()
+    d2d = D2D_DELAY[name]
     current_dir = os.path.dirname(os.path.abspath(__file__))
     timing_data = decompress_timing(os.path.join(current_dir, "..", "delay", f"cc_{name}_dly.dly"))
 
@@ -572,7 +585,7 @@ def get_timings(name):
     val["del_CP_clkin"] = convert_delay(timing_data.timing_delays.del_CP_clkin.val)
     val["del_CP_enin"] = convert_delay(timing_data.timing_delays.del_CP_enin.val)
 
-    val["del_D2D"] = Timing(TimingDelay(1000,1000,1000), TimingDelay(1000,1000,1000))
+    val["del_D2D"] = Timing(TimingDelay(d2d,d2d,d2d), TimingDelay(d2d,d2d,d2d))
 
     #val["del_preplace"] = convert_delay(timing_data.timing_delays.del_preplace.val)
 
